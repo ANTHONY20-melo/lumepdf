@@ -5,6 +5,8 @@ dist-*/
 # Test artifacts
 tests/downloads/
 tests/tmp/
+tests/downloads-qualidade/
+tests/tmp-qualidade/
 
 # Node modules
 node_modules/

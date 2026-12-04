@@ -2,7 +2,7 @@
    Todas as bibliotecas agora são locais (vendor/), então o app funciona
    offline após a primeira visita — inclusive instalado como PWA. */
 
-const CACHE_NAME = "lumepdf-v1.2.0";
+const CACHE_NAME = "lumepdf-v2.0.0";
 
 const STATIC_ASSETS = [
   "./",

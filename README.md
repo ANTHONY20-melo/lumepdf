@@ -7,10 +7,11 @@
 [![PWA](https://img.shields.io/badge/PWA-Ready-5A0FC8)](https://web.dev/progressive-web-apps/)
 
 > **16 ferramentas PDF** que rodam **100% no seu navegador** — sem upload, sem cadastro, sem limite, **grátis para sempre**.
+> **v2.0:** conversões com layout preservado, compressão real de imagens, tabelas nativas e organização multi-arquivo.
 
 - 🌐 **Online:** https://lumepdf-kappa.vercel.app
-- 🖥️ **Desktop:** `dist/LumePDF Setup 1.1.0.exe` (Windows, offline)
-- 🧪 **Auditoria:** `npm run test:all` (E2E + PWA offline + zero requisições externas)
+- 🖥️ **Desktop:** `dist/LumePDF Setup 2.0.0.exe` (Windows, offline)
+- 🧪 **Auditoria:** `npm run test:all` (E2E + qualidade + PWA offline + zero requisições externas)
 
 ---
 
@@ -18,12 +19,26 @@
 
 | Categoria | Ferramentas |
 |-----------|-------------|
-| **Organizar** | Juntar PDF, Dividir PDF, Organizar PDF (miniaturas visuais) |
-| **Otimizar** | Comprimir PDF, Reparar PDF |
-| **Converter** | PDF ↔ Word, PDF ↔ Excel, PDF ↔ PowerPoint, PDF → JPG, JPG → PDF |
-| **Editar** | Rodar PDF, Números de página, Marca d'água |
+| **Organizar** | Juntar PDF, Dividir PDF (intervalo, blocos, tamanho), Organizar PDF (miniaturas, vários arquivos) |
+| **Otimizar** | Comprimir PDF (recompressão real), Reparar PDF |
+| **Converter** | PDF ↔ Word, PDF ↔ Excel, PDF ↔ PowerPoint, PDF → JPG/PNG, JPG/PNG → PDF |
+| **Editar** | Rodar PDF, Números de página, Marca d'água (diagonal/mosaico) |
 | **Segurança** | Marca d'água, Reparar PDF |
 | **Em breve** | Editar PDF (visual), OCR, Traduzir PDF |
+
+### Qualidade das conversões (v2.0)
+
+| Recurso | Antes | Agora |
+|---------|-------|-------|
+| Comprimir | só re-salvava o PDF | reamostra e recomprime as imagens (até 89% de redução em PDF escaneado), mantendo o texto pesquisável |
+| PDF → Word | despejava texto | preserva títulos, parágrafos, indentação e gera tabela nativa |
+| PDF → Excel | duas colunas de texto | detecta colunas/tabelas pela posição e cria células reais, uma aba por página |
+| Word → PDF | só parágrafos | títulos, negrito/itálico, alinhamento, tabelas e imagens |
+| Excel → PDF | texto com `\|` | grade com cabeçalho, colunas alinhadas e quebra de página |
+| PowerPoint → PDF | só o texto | posições, tamanhos de fonte, cores e imagens de cada slide |
+| Dividir | intervalo ou página | + a cada N páginas e por tamanho máximo em MB |
+| Organizar | 1 arquivo | vários PDFs no mesmo organizador |
+| Marca d'água | uma por página | mosaico, tamanho e opacidade configuráveis |
 
 ---
 
@@ -47,7 +62,7 @@ npm start
 
 # Build instalador (.exe)
 npm run dist
-# Gera: dist/LumePDF Setup 1.1.0.exe
+# Gera: dist/LumePDF Setup 2.0.0.exe
 ```
 
 ### Mobile (Android / iOS) — **App nativo via Capacitor**
