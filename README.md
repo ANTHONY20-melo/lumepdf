@@ -43,7 +43,7 @@ npm start
 
 # Build instalador (.exe)
 npm run dist
-# Gera: dist/LumePDF Setup 1.0.0.exe
+# Gera: dist/LumePDF Setup 1.1.0.exe
 ```
 
 ### Mobile (Android / iOS) — **App nativo via Capacitor**
@@ -70,7 +70,10 @@ npm run dist
 npm install
 
 # 2. Inicializa Capacitor (primeira vez)
-npx cap init "LumePDF" "com.anthotec.lumepdf" --web-dir=.
+npx cap init "LumePDF" "com.anthotec.lumepdf" --web-dir=www
+
+# 2.1 Gera a pasta www/ com apenas os arquivos de runtime
+npm run web:prepare
 
 # 3. Adiciona plataformas
 npx cap add android   # Android
@@ -122,9 +125,20 @@ lumepdf/
 ├── *.html                  # 16 páginas de ferramentas
 ├── css/estilo.css          # Estilos (Adobe-inspired, mobile-first)
 ├── js/
-│   ├── comum.js            # Header/footer compartilhados + abas
+│   ├── comum.js            # Header/footer compartilhados + abas + registro do SW
 │   ├── ferramenta.js       # Motor genérico + 16 ferramentas (pdf-lib, pdf.js, etc.)
 │   └── organizar.js        # Organizador visual de páginas
+├── vendor/                 # Bibliotecas locais (funciona offline, sem CDN)
+│   ├── pdf-lib.min.js
+│   ├── pdf.min.js
+│   ├── pdf.worker.min.js
+│   ├── jszip.min.js
+│   ├── docx.umd.js
+│   ├── pptxgen.bundle.js
+│   └── xlsx.full.min.js
+├── tests/                  # Suíte E2E real (Playwright + Edge headless)
+│   ├── testar-site.js
+│   └── testar-exe.js
 ├── desktop/
 │   ├── main.js             # Electron main process
 │   ├── icon.ico            # Ícone Windows
@@ -155,16 +169,13 @@ lumepdf/
 
 ---
 
-## 📦 Build Offline (CDN)
+## 📦 Funcionamento Offline
 
-As bibliotecas vêm de CDN (jsDelivr). Para uso 100% offline:
+**Não há CDN.** Todas as bibliotecas ficam em `vendor/` e são carregadas localmente,
+então o site funciona sem internet depois de baixado — e o app desktop/mobile também.
 
-```bash
-# Baixa todas as libs para vendor/
-npm run vendor  # (configure no package.json se precisar)
-```
-
-Ou use o **Electron desktop** — já empacota tudo no `.asar`.
+O Service Worker (`sw.js`) coloca todas as páginas, CSS, JS e bibliotecas em cache
+na primeira visita. Depois disso, qualquer ferramenta abre e processa arquivos offline.
 
 ---
 
@@ -175,6 +186,11 @@ Ou use o **Electron desktop** — já empacota tudo no `.asar`.
 | `npm start` | Roda Electron (desktop) |
 | `npm run dist` | Build instalador Windows (.exe) |
 | `npm run serve` | Servidor local (http-server) porta 8086 |
+| `npm test` | E2E real de todas as 16 ferramentas (Playwright + Edge) |
+| `npm run test:pwa` | Verifica Service Worker, cache e processamento offline |
+| `npm run test:local` | Confirma que nenhuma página faz requisição externa |
+| `npm run test:all` | Roda as três suítes acima em sequência |
+| `npm run test:exe` | Smoke test do .exe empacotado (CDP) |
 | `npm run mobile:init` | Inicializa Capacitor |
 | `npm run mobile:add:android` | Adiciona plataforma Android |
 | `npm run mobile:add:ios` | Adiciona plataforma iOS |

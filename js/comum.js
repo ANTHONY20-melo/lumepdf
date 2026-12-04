@@ -86,6 +86,15 @@
     "</div>";
   document.body.appendChild(rodape);
 
+  /* PWA: registra o service worker em TODAS as páginas (não só na home),
+     para que uma visita direta a qualquer ferramenta também funcione offline. */
+  if ("serviceWorker" in navigator && location.protocol !== "file:") {
+    window.addEventListener("load", function () {
+      navigator.serviceWorker.register(new URL("sw.js", location.href).href, { scope: "./" })
+        .catch(function (erro) { console.warn("[SW] registro falhou:", erro && erro.message); });
+    });
+  }
+
   /* Abas de categoria: filtram o grid na home */
   var abas = document.querySelectorAll(".aba");
   if (abas.length) {

@@ -82,11 +82,16 @@ if (-not $capVersion) {
     npm install -D @capacitor/cli @capacitor/core @capacitor/android @capacitor/ios
 }
 
+# Gera a pasta www/ somente com os arquivos de runtime
+Write-Host "`n📁 Preparando www/ (runtime web)..." -ForegroundColor Yellow
+node scripts/preparar-web.js
+if ($LASTEXITCODE -ne 0) { Write-Error "❌ Falha ao preparar www/"; exit 1 }
+
 # Inicializa Capacitor se necessário
 $capConfig = "capacitor.config.ts"
 if ($Init -or -not (Test-Path $capConfig)) {
     Write-Host "`n🔧 Inicializando Capacitor..." -ForegroundColor Yellow
-    npx cap init "LumePDF" "com.anthotec.lumepdf" --web-dir=.
+    npx cap init "LumePDF" "com.anthotec.lumepdf" --web-dir=www
     Write-Host "✅ Capacitor inicializado" -ForegroundColor Green
 }
 
@@ -135,7 +140,7 @@ function Build-Android {
 function Build-iOS {
     Write-Host "`n🍎 ===== BUILD iOS =====" -ForegroundColor Cyan
     
-    if ($IsMacOS -eq $false) {
+    if (-not $IsMacOS) {
         Write-Warning "⚠️  Build iOS requer macOS com Xcode instalado."
         Write-Host "   No Windows/Linux: use GitHub Actions, Codemagic ou Mac cloud (MacStadium, etc.)" -ForegroundColor Gray
         return

@@ -62,8 +62,9 @@ function configurarDownloads() {
     const nomeOriginal = item.getFilename();
     const ext = path.extname(nomeOriginal);
     const base = path.basename(nomeOriginal, ext);
+    const jaTemTimestamp = /-\d{4}-\d{2}-\d{2}T\d{2}-\d{2}-\d{2}$/.test(base);
     const timestamp = new Date().toISOString().replace(/[:.]/g, "-").slice(0, 19); // 2026-11-18T14-30-00
-    const nomeComTimestamp = base + "-" + timestamp + ext;
+    const nomeComTimestamp = jaTemTimestamp ? nomeOriginal : base + "-" + timestamp + ext;
 
     const sugestao = path.join(PASTA_DOWNLOADS, nomeComTimestamp);
     const dialogo = janela && !janela.isDestroyed()
@@ -85,11 +86,13 @@ function configurarDownloads() {
   });
 }
 
-/* links arrastados para fora da janela não devem navegar de forma estranha */
+/* navegação: só arquivos locais carregam na janela; links externos abrem no navegador */
 app.on("web-contents-created", (_e, web) => {
   web.on("will-navigate", (evento, url) => {
-    if (!url.startsWith("file:") && !url.startsWith("http://localhost") && !url.startsWith("https://localhost")) {
-      evento.preventDefault();
+    if (url.startsWith("file:")) return;
+    evento.preventDefault();
+    if (url.startsWith("https://") || url.startsWith("http://")) {
+      shell.openExternal(url);
     }
   });
 });

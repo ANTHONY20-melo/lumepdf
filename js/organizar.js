@@ -10,8 +10,7 @@
       '<p class="status erro">Bibliotecas não carregaram — verifique a conexão e recarregue a página.</p>';
     return;
   }
-  pdfjsLib.GlobalWorkerOptions.workerSrc =
-    "https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js";
+  pdfjsLib.GlobalWorkerOptions.workerSrc = "vendor/pdf.worker.min.js";
 
   var app = document.getElementById("app");
   var estado = {
@@ -181,14 +180,16 @@
         saida.addPage(copiadas[i]);
       });
       var bytes = await saida.save({ useObjectStreams: true });
+      var timestamp = new Date().toISOString().replace(/[:.]/g, "-").slice(0, 19);
+      var nomeSaida = "lumpdf-organizado-" + timestamp + ".pdf";
       var url = URL.createObjectURL(new Blob([bytes], { type: "application/pdf" }));
       statusTexto("Conclu\u00EDdo! Baixe o arquivo abaixo.", "status ok");
       resultadosEl.innerHTML =
         '<div class="resultado-card">' +
           '<span class="arquivo-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg></span>' +
-          '<span class="arquivo-nome"><strong>lumpdf-organizado.pdf</strong>' +
+          '<span class="arquivo-nome"><strong>' + nomeSaida + '</strong>' +
           '<span class="arquivo-tam" style="display:block">' + bytes.length + " bytes \u2022 " + estado.paginas.length + ' p\u00E1ginas</span></span>' +
-          '<a href="' + url + '" download="lumpdf-organizado.pdf">Baixar</a></div>';
+          '<a href="' + url + '" download="' + nomeSaida + '">Baixar</a></div>';
     } catch (erro) {
       statusTexto("Erro: " + (erro && erro.message || "falha ao gerar o PDF."), "status erro");
     }

@@ -36,6 +36,7 @@ npm-debug.log*
 # Capacitor native platforms
 android/
 ios/
+www/
 
 # Cache
 .cache/

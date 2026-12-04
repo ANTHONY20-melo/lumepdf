@@ -36,7 +36,9 @@ npm-debug.log*
 # Capacitor
 android/
 ios/
+www/
 
 # Cache
 .cache/
 *.tsbuildinfo
+.vercel

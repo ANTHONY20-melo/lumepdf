@@ -330,8 +330,7 @@
   /* pdf.js: configura worker e abre documento */
   var LEITOR = (function () {
     if (typeof pdfjsLib === "undefined") return null;
-    pdfjsLib.GlobalWorkerOptions.workerSrc =
-      "https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js";
+    pdfjsLib.GlobalWorkerOptions.workerSrc = "vendor/pdf.worker.min.js";
     return pdfjsLib;
   })();
 
