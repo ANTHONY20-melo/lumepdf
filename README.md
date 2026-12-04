@@ -8,6 +8,10 @@
 
 > **16 ferramentas PDF** que rodam **100% no seu navegador** — sem upload, sem cadastro, sem limite, **grátis para sempre**.
 
+- 🌐 **Online:** https://lumepdf-kappa.vercel.app
+- 🖥️ **Desktop:** `dist/LumePDF Setup 1.1.0.exe` (Windows, offline)
+- 🧪 **Auditoria:** `npm run test:all` (E2E + PWA offline + zero requisições externas)
+
 ---
 
 ## ✨ Ferramentas Disponíveis
