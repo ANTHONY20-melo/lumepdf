@@ -38,7 +38,7 @@ function servir() {
 (async () => {
   const BASE = process.env.LUME_URL ? process.env.LUME_URL.replace(/\/$/, "") : null;
   const server = BASE ? null : await servir();
-  const base = BASE || `${base}`;
+  const base = BASE || `http://127.0.0.1:${PORTA}`;
   const edge = [
     "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe",
     "C:\\Program Files\\Microsoft\\Edge\\Application\\msedge.exe",
